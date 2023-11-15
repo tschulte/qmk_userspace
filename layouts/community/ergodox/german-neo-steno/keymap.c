@@ -1,41 +1,3 @@
-/*
- * This layout tries to enable the NEO2 layout (http://neo-layout.org/) in hardware.
- * Since Neo2 is optimized to enable input of German texts, I assume, that the PC is
- * set to German keyboard layout (QWERTZ) with dead keys. I want this, because I want
- * to be able to just connect the keybord to any PC without having to install the Neo2
- * keyboard layout.
- *
- * Neo2 uses non-standard shifted keys, like <shift>+6 for $ (<shift>+4
- * on standard QWERTZ), <shift>+7 for € (<AltGr>+E), but also allows input of chars not
- * inputable on QWERTZ.
- *
- * This is a port of my existing sollution using the firmware of Ben Blazak
- * (https://github.com/tschulte/ergodox-firmware/blob/neo2/firmware/keyboard/ergodox/layout/neo2--tschulte.c)
- * As Oleg points out in his layout file, non-standard shifted keys are problematic.
- *
- * In the above mentioned implementation I already tried this by not using <shift> but
- * instead defining one layer for the lower-case letters, and a second layer which
- * example, I can not use the real shift-key, but instead must define one layer for the
- * lowercase letters, and the next layer for the upper-case letters.
- *
- * But this has problems:
- * - at least the second layer needs to define functions for everey key (Press shift, press key,
- *   release key, release shift)
- * - Keyboard shortcuts that need shift do not work
- * - Keyboard repeating does not work
- *
- * In the end, I did not use this idea, and have not implemented Neo2 in full detail.
- * I also opted to use macros even for the lower case letters (pressing a key sends
- * key press, directly followed by key release), thus disabling keyboard repeating.
- * This was done to prevent problems with [, ], {, }, (, ), < and >, for example I
- * was not able to type "[]" or "<>".
- *
- * As I can see, the tmk firmware is a little bit less capable of defining macros
- * (everything must be defined using FN-keys, which is a bit cumbersome). So why
- * am I doing it? I want to learn Plover (http://www.openstenoproject.org/), and
- * for this I need NKRO, which is not supported by Ben Blazak's firmware.
- */
-
 #include QMK_KEYBOARD_H
 #include "debug.h"
 #include "action_layer.h"
@@ -275,7 +237,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     * Keymap: Layer 5: F1-F12
     *
     * ,--------------------------------------------------.           ,--------------------------------------------------.
-    * | Teensy |      |      |      |      |      |      |           |      |  F10  |  F11  | F12  |    |      |        |
+    * | Boot   |      |      |      |      |      |      |           |      |  F10  |  F11  | F12  |    |      |        |
     * |--------+------+------+------+------+-------------|           |------+------+------+------+------+------+--------|
     * |        |      |      |      |      |      |      |           |      |  F7  |  F8  |  F9  |      |      |        |
     * |--------+------+------+------+------+------|      |           |      |------+------+------+------+------+--------|
