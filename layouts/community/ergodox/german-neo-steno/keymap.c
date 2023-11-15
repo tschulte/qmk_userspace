@@ -39,8 +39,10 @@
 #include QMK_KEYBOARD_H
 #include "debug.h"
 #include "action_layer.h"
+#include "keymap_german.h"
 #include "keymap_steno.h"
 #include "keymap_neo2.h"
+#include "sendstring_german.h"
 
 // Layers
 
@@ -48,23 +50,17 @@
 #define NEO2_NEO2 1 // Neo2 when PC is set to Neo2
 #define SYMBOLS 2 // SYMBOLS and function keys
 #define NUMBERS 3 // Numbers
-#define FUNCTIONS 4 // keyboard funktions
+#define FUNCTIONS 4 // keyboard functions
 #define FKEYS 5 // F1-F12
 #define TXBOLT 6 // TxBolt Steno Virtual Serial
 
-// Utilities for macros
-
-#define MOD(mod, kc) MACRO(I(15), DOWN(mod), TYPE(kc), UP(mod), END)
-#define TPE(kc) MACRO(I(15), TYPE(kc), END)
-#define MOD_ND(mod, kc) MACRO(I(15), DOWN(mod), TYPE(kc), UP(mod), TYPE(KC_SPC), END)
-#define TPE_ND(kc) MACRO(I(15), TYPE(kc), TYPE(KC_SPC), END)
-
 // Macro IDs
-
-#define CIRC 0
-#define GRV 1
-#define LESS 2
-#define MORE 3
+enum custom_keycodes {
+  CIRC = SAFE_RANGE,
+  GRV,
+  LESS,
+  MORE,
+};
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   /*
@@ -92,11 +88,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     */
     [QWERTZ_NEO2] = LAYOUT_ergodox(
       // left hand
-      KC_NO,     KC_1,     KC_2,  KC_3,   KC_4,        KC_5,  DE_CIRC,
-      KC_NO,     DE_X,     DE_V,  DE_L,   DE_C,        DE_W,  KC_PGUP,
-      KC_TAB,    DE_U,     DE_I,  DE_A,   DE_E,        DE_O,
-      KC_NO,     DE_UE,    DE_OE, DE_AE,  DE_P,        DE_Z,  KC_PGDN,
-      KC_APP,    KC_LGUI,  KC_NO, KC_NO,  MO(NUMBERS),
+      KC_NO,     KC_1,    KC_2,    KC_3,     KC_4,        KC_5,  DE_CIRC,
+      KC_NO,     DE_X,    DE_V,    DE_L,     DE_C,        DE_W,  KC_PGUP,
+      KC_TAB,    DE_U,    DE_I,    DE_A,     DE_E,        DE_O,
+      KC_NO,     DE_UDIA, DE_ODIA, DE_ADIA,  DE_P,        DE_Z,  KC_PGDN,
+      KC_APP,    KC_LGUI, KC_NO,   KC_NO,    MO(NUMBERS),
                                                         TG(TXBOLT),  MO(FKEYS),
                                                                      KC_LALT,
                                            MO(SYMBOLS), KC_LSFT,     KC_LCTL,
@@ -134,19 +130,19 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     */
   [NEO2_NEO2] = LAYOUT_ergodox(
       // left hand
-      KC_TRNS, NEO_1,   NEO_2,   NEO_3,   NEO_4,   NEO_5, NEO_CIRC,
-      KC_TRNS, NEO_X,   NEO_V,   NEO_L,   NEO_C,   NEO_W, KC_TRNS,
-      KC_TRNS, NEO_U,   NEO_I,   NEO_A,   NEO_E,   NEO_O,
-      KC_TRNS, NEO_UE,  NEO_OE,  NEO_AE,  NEO_P,   NEO_Z, KC_TRNS,
+      KC_TRNS, NE_1,   NE_2,   NE_3,   NE_4,   NE_5, NE_CIRC,
+      KC_TRNS, NE_X,   NE_V,   NE_L,   NE_C,   NE_W, KC_TRNS,
+      KC_TRNS, NE_U,   NE_I,   NE_A,   NE_E,   NE_O,
+      KC_TRNS, NE_UDIA,  NE_ODIA,  NE_ADIA,  NE_P,   NE_Z, KC_TRNS,
       KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
                                                     KC_TRNS,  KC_TRNS,
                                                               KC_TRNS,
-                                          NEO_L1_L, KC_TRNS,  KC_TRNS,
+                                          NE_L3L, KC_TRNS,  KC_TRNS,
       // right hand
-                  NEO_ACUT,  NEO_6,   NEO_7,   NEO_8,    NEO_9,   NEO_0,   NEO_GRV,
-                  KC_TRNS,   NEO_K,   NEO_H,   NEO_G,    NEO_F,   NEO_Q,   NEO_SS,
-                             NEO_S,   NEO_N,   NEO_R,    NEO_T,   NEO_D,   NEO_Y,
-                  KC_TRNS,   NEO_B,   NEO_M,   NEO_COMM, NEO_DOT, NEO_J,   KC_TRNS,
+                  NE_ACUT,  NE_6,   NE_7,   NE_8,    NE_9,   NE_0,   NE_GRV,
+                  KC_TRNS,   NE_K,   NE_H,   NE_G,    NE_F,   NE_Q,   NE_SS,
+                             NE_S,   NE_N,   NE_R,    NE_T,   NE_D,   NE_Y,
+                  KC_TRNS,   NE_B,   NE_M,   NE_COMM, NE_DOT, NE_J,   KC_TRNS,
                                       KC_TRNS, KC_TRNS,  KC_TRNS, KC_TRNS, KC_TRNS,
       KC_TRNS, KC_TRNS,
       KC_TRNS,
@@ -176,18 +172,18 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     */
   [SYMBOLS] = LAYOUT_ergodox(
       KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-      KC_TRNS, KC_TRNS, DE_UNDS, DE_LBRC, DE_RBRC, M(CIRC), KC_TRNS,
+      KC_TRNS, KC_TRNS, DE_UNDS, DE_LBRC, DE_RBRC, CIRC, KC_TRNS,
       KC_TRNS, DE_BSLS, DE_SLSH, DE_LCBR, DE_RCBR, DE_ASTR,
-      KC_TRNS, DE_HASH, DE_DLR,  DE_PIPE, DE_TILD, M(GRV),  KC_TRNS,
+      KC_TRNS, DE_HASH, DE_DLR,  DE_PIPE, DE_TILD, GRV,  KC_TRNS,
       KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
                                                       KC_TRNS, KC_TRNS,
                                                                KC_TRNS,
                                             KC_TRNS,  KC_TRNS, KC_TRNS,
   // right hand
       KC_TRNS,  KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-      KC_TRNS,  DE_EXLM, M(LESS), M(MORE), DE_EQL,  DE_AMPR, KC_TRNS,
-                DE_QST,  DE_LPRN, DE_RPRN, DE_MINS, DE_COLN, DE_AT,
-      KC_TRNS,  DE_PLUS, DE_PERC, DE_DQOT, DE_QUOT, DE_SCLN, KC_TRNS,
+      KC_TRNS,  DE_EXLM, LESS, MORE, DE_EQL,  DE_AMPR, KC_TRNS,
+                DE_QUES,  DE_LPRN, DE_RPRN, DE_MINS, DE_COLN, DE_AT,
+      KC_TRNS,  DE_PLUS, DE_PERC, DE_DQUO, DE_QUOT, DE_SCLN, KC_TRNS,
                          KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
       KC_TRNS, KC_TRNS,
       KC_TRNS,
@@ -258,7 +254,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     */
   [FUNCTIONS] = LAYOUT_ergodox(
       KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-      KC_TRNS, KC_PGUP, KC_BSPC, KC_UP,   KC_DELT, KC_PGDN, KC_TRNS,
+      KC_TRNS, KC_PGUP, KC_BSPC, KC_UP,   KC_DEL, KC_PGDN, KC_TRNS,
       KC_TRNS, KC_HOME, KC_LEFT, KC_DOWN, KC_RGHT, KC_END,
       KC_TRNS, KC_TRNS, KC_TAB,  KC_TRNS, KC_ENT,  KC_TRNS, KC_TRNS,
       KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
@@ -298,7 +294,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     *                                 `--------------------'       `--------------------'
     */
   [FKEYS] = LAYOUT_ergodox(
-      RESET,   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+      QK_BOOT,   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
       KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
       KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
       KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
@@ -362,18 +358,24 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 uint16_t scan_no = 0;
 
-const macro_t *action_get_macro(keyrecord_t *record, uint8_t id, uint8_t opt)
-{
-  // MACRODOWN only works in this function
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   if (record->event.pressed) {
-    switch (id) {
-      case CIRC: return TPE_ND(DE_CIRC);
-      case GRV: return MOD_ND(KC_LSFT, DE_ACUT);
-      case LESS: return TPE(DE_LESS);
-      case MORE: return MOD(KC_LSFT, DE_LESS);
+    switch (keycode) {
+      case CIRC:
+        SEND_STRING("^");
+        break;
+      case GRV:
+        SEND_STRING("`");
+        break;
+      case LESS:
+        SEND_STRING("<");
+        break;
+      case MORE:
+        SEND_STRING(">");
+        break;
     }
   }
-  return MACRO_NONE;
+  return true;
 };
 
 // Runs just one time when the keyboard initializes.
