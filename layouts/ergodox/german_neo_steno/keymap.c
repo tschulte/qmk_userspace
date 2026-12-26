@@ -13,7 +13,7 @@ enum layers {
     NUMBERS,     // Numbers
     FUNCTIONS,   // keyboard functions
     FKEYS,       // F1-F12
-    TXBOLT,      // TxBolt Steno Virtual Serial
+    STENO,       // TxBolt or Gemini Steno Virtual Serial
 };
 
 // Macro IDs
@@ -53,8 +53,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
       KC_NO,     DE_X,    DE_V,    DE_L,     DE_C,        DE_W,  KC_PGUP,             KC_ENT,      DE_K,   DE_H,   DE_G,    DE_F,   DE_Q,    DE_SS,
       KC_TAB,    DE_U,    DE_I,    DE_A,     DE_E,        DE_O,                                    DE_S,   DE_N,   DE_R,    DE_T,   DE_D,    DE_Y,
       KC_NO,     DE_UDIA, DE_ODIA, DE_ADIA,  DE_P,        DE_Z,  KC_PGDN,             KC_DEL,      DE_B,   DE_M,   KC_COMM, KC_DOT, DE_J,    KC_BSPC,
-      KC_APP,    KC_LGUI, KC_NO,   KC_NO,    MO(NUMBERS),                                          MO(FUNCTIONS), KC_NO,   KC_ESC, KC_RGUI, KC_NO,
-                                                        TG(TXBOLT),  MO(FKEYS),       KC_NO,   TG(NEO2_NEO2),
+      KC_APP,    KC_LGUI, KC_NO,   KC_NO,    MO(NUMBERS),                                           MO(FUNCTIONS), KC_NO,   KC_ESC, KC_RGUI, KC_NO,
+                                                        TG(STENO),  MO(FKEYS),       KC_NO,   PDF(NEO2_NEO2),
                                                                      KC_LALT,         KC_RALT,
                                            MO(SYMBOLS), KC_LSFT,     KC_LCTL,         KC_RCTL,     KC_RSFT, KC_SPC
   ),
@@ -81,14 +81,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     *                                 `--------------------'       `--------------------'
     */
   [NEO2_NEO2] = LAYOUT_ergodox_pretty(
-      KC_TRNS, NE_1,   NE_2,   NE_3,   NE_4,   NE_5, NE_CIRC,                  NE_ACUT,   NE_6,   NE_7,   NE_8,    NE_9,   NE_0,   NE_GRV,
-      KC_TRNS, NE_X,   NE_V,   NE_L,   NE_C,   NE_W, KC_TRNS,                  KC_TRNS,   NE_K,   NE_H,   NE_G,    NE_F,   NE_Q,   NE_SS,
-      KC_TRNS, NE_U,   NE_I,   NE_A,   NE_E,   NE_O,                                      NE_S,   NE_N,   NE_R,    NE_T,   NE_D,   NE_Y,
-      KC_TRNS, NE_UDIA,  NE_ODIA,  NE_ADIA,  NE_P,   NE_Z, KC_TRNS,            KC_TRNS,   NE_B,   NE_M,   NE_COMM, NE_DOT, NE_J,   KC_TRNS,
-      KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                                            KC_TRNS, KC_TRNS,  KC_TRNS, KC_TRNS, KC_TRNS,
-                                                    KC_TRNS,  KC_TRNS,         KC_TRNS, KC_TRNS,
-                                                              KC_TRNS,         KC_TRNS,
-                                          NE_L3L, KC_TRNS,  KC_TRNS,           KC_TRNS, KC_TRNS, KC_TRNS
+      KC_NO,   NE_1,    NE_2,    NE_3,    NE_4,   NE_5, NE_CIRC,               NE_ACUT,   NE_6,   NE_7,   NE_8,    NE_9,   NE_0,    NE_GRV,
+      KC_NO,   NE_X,    NE_V,    NE_L,    NE_C,   NE_W, KC_PGUP,               KC_ENT,    NE_K,   NE_H,   NE_G,    NE_F,   NE_Q,    NE_SS,
+      KC_TAB,  NE_U,    NE_I,    NE_A,    NE_E,   NE_O,                                   NE_S,   NE_N,   NE_R,    NE_T,   NE_D,    NE_Y,
+      KC_NO,   NE_UDIA, NE_ODIA, NE_ADIA, NE_P,   NE_Z, KC_PGDN,               KC_DEL,    NE_B,   NE_M,   NE_COMM, NE_DOT, NE_J,    KC_BSPC,
+      KC_APP,  KC_LGUI, KC_NO,   KC_NO,   MO(NUMBERS),                                     MO(FUNCTIONS), KC_NO,   KC_ESC, KC_RGUI, KC_NO,
+                                                 TG(STENO),  MO(FKEYS),       KC_NO,  PDF(QWERTZ_NEO2),
+                                                              KC_LALT,         KC_RALT,
+                                          NE_L3L, KC_LSFT,    KC_LCTL,         KC_RCTL, KC_RSFT, KC_SPC
   ),
   /*
     * Keymap: Layer 2: Symbols and function keys
@@ -219,7 +219,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                             KC_TRNS, KC_TRNS, KC_TRNS,      KC_TRNS, KC_TRNS, KC_TRNS
   ),
 
-  /* Keymap Layer 6: TxBolt (Serial)
+  /* Keymap Layer 6: TxBolt or Gemini (Serial)
     *
     * ,--------------------------------------------------.           ,--------------------------------------------------.
     * |        |      |      |      |      |      |      |           |      |      |      |      |      |      |        |
@@ -240,8 +240,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     *                                 |      |      |      |       |      |      |      |
     *                                 `--------------------'       `--------------------'
     */
-  // TxBolt over Serial
-  [TXBOLT] = LAYOUT_ergodox_pretty(
+  // TxBolt or Gemini over Serial
+  [STENO] = LAYOUT_ergodox_pretty(
       KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,      KC_NO,    KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
       KC_NO,   STN_N1,  STN_N2,  STN_N3,  STN_N4,  STN_N5,  KC_NO,      KC_NO,    STN_N6,  STN_N7,  STN_N8,  STN_N9,  STN_NA,  STN_NB,
       KC_NO,   STN_S1,  STN_TL,  STN_PL,  STN_HL,  STN_ST1,                       STN_ST3, STN_FR,  STN_PR,  STN_LR,  STN_TR,  STN_DR,
@@ -285,25 +285,24 @@ void matrix_init_user(void) {
 
 // Runs constantly in the background, in a loop.
 void matrix_scan_user(void) {
+  uint8_t default_layer = biton32(default_layer_state);
   uint8_t layer = biton32(layer_state);
 
   ergodox_board_led_off();
   ergodox_right_led_1_off();
   ergodox_right_led_2_off();
   ergodox_right_led_3_off();
-  if (layer == NEO2_NEO2) {
+  if (default_layer == NEO2_NEO2) {
     scan_no++;
+    if ((scan_no % 1000) < 500) {
+        // blink ergodox_led
+        ergodox_board_led_on();
+    }
   } else {
     scan_no = 0;
   }
   switch (layer) {
-    case NEO2_NEO2:
-      if ((scan_no % 1000) < 500) {
-        // blink ergodox_led
-        ergodox_board_led_on();
-      }
-      break;
-    case TXBOLT:
+    case STENO:
       ergodox_board_led_on();
       break;
     default:
