@@ -253,8 +253,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   )
 };
 
-uint16_t scan_no = 0;
-
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   if (record->event.pressed) {
     switch (keycode) {
@@ -275,6 +273,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   return true;
 };
 
+uint16_t scan_no = 0;
+
 // Runs just one time when the keyboard initializes.
 void matrix_init_user(void) {
 
@@ -287,11 +287,15 @@ void matrix_init_user(void) {
 void matrix_scan_user(void) {
   uint8_t default_layer = biton32(default_layer_state);
   uint8_t layer = biton32(layer_state);
-
-  ergodox_board_led_off();
-  ergodox_right_led_1_off();
-  ergodox_right_led_2_off();
-  ergodox_right_led_3_off();
+  ergodox_led_all_off();
+  if (default_layer == QWERTZ_NEO2) {
+    ergodox_right_led_1_on();
+  } else if (default_layer == NEO2_NEO2) {
+    ergodox_right_led_2_on();
+  }
+  if (layer == STENO) {
+    ergodox_right_led_3_on();
+  }
   if (default_layer == NEO2_NEO2) {
     scan_no++;
     if ((scan_no % 1000) < 500) {
@@ -309,5 +313,4 @@ void matrix_scan_user(void) {
       // none
       break;
     }
-
 };

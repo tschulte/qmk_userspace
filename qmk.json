@@ -1,6 +1,8 @@
 {
     "userspace_version": "1.1",
     "build_targets": [
-        ["ergodox_ez/base", "german_neo_steno"]
+        ["ergodox_ez/base", "german_neo_steno"],
+        ["zsa/ergodox_ez/stm32/base", "german_neo_steno"],
+        ["zsa/ergodox_ez/m32u4/base", "german_neo_steno"]
     ]
 }
